@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DiaCare: a calm place for your diabetes numbers</title>
-  <meta name="description" content="Log blood glucose, follow it against your own targets, never miss a reminder and ask an assistant when you are unsure. Free, open source, and it runs on a server you control.">
+  <meta name="description" content="Log blood glucose, follow it against your own targets, never miss a reminder and ask an assistant when you are unsure. Free and open source.">
   <meta name="theme-color" content="#f6f5f1">
   <meta property="og:title" content="DiaCare: a calm place for your diabetes numbers">
   <meta property="og:description" content="Glucose tracking, reminders that ring and an assistant, in English, French and Arabic. Free and open source.">
@@ -22,7 +22,6 @@
       <a class="wordmark" href="#top" aria-label="DiaCare, back to the top">DiaCare</a>
       <nav class="site-nav" aria-label="Main">
         <a href="#features">Features</a>
-        <a href="#setup">Get started</a>
         <a href="#faq">Questions</a>
         <a class="button" href="#download">Download</a>
       </nav>
@@ -32,7 +31,7 @@
       <section class="hero">
         <div>
           <h1>Your glucose, your reminders, your questions. One calm app.</h1>
-          <p class="lead">DiaCare helps you log blood glucose, see how you are doing against your own targets, never miss a medication, and ask an assistant when you are unsure. It runs on a server you control.</p>
+          <p class="lead">DiaCare helps you log blood glucose, see how you are doing against your own targets, never miss a medication, and ask an assistant when you are unsure.</p>
           <div class="actions">
             <a class="button" href="#download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
@@ -89,7 +88,7 @@
       <article class="feature tone-violet">
         <div class="feature-text">
           <h3>Ask when you are unsure</h3>
-          <p>A built-in assistant answers general questions about glucose, food, sleep and exercise. It runs through your own server, so the API key never ships inside the app.</p>
+          <p>A built-in assistant answers general questions about glucose, food, sleep and exercise, so you are never left guessing in the middle of the day.</p>
           <ul>
             <li>Starter questions to get going</li>
             <li>Conversation history you can reset</li>
@@ -117,52 +116,16 @@
 
       <article class="feature tone-coral">
         <div class="feature-text">
-          <h3>Your server, your data</h3>
-          <p>There is no company account and no hosted service. You run the DiaCare server yourself, on a computer at home or on a host you trust, and point the app at it from the login screen.</p>
+          <h3>Your data stays yours</h3>
+          <p>There is no company account to create and no ads. Your readings are kept only where you choose to store them, and you sign in with your own email and password.</p>
           <ul>
-            <li>Sign-in with short-lived tokens that refresh automatically</li>
-            <li>SQLite to try it, PostgreSQL when you are ready</li>
-            <li>Open source under the MIT licence, with documented API at <code>/api/docs/</code></li>
+            <li>Secure sign-in that keeps you logged in</li>
+            <li>Free, with no subscription</li>
+            <li>Open source under the MIT licence, so anyone can read the code</li>
           </ul>
         </div>
-        <div class="phone"><img src="assets/login.png" alt="Login screen with a Server address option under the form" width="390" height="844" loading="lazy"></div>
+        <div class="phone"><img src="assets/login.png" alt="DiaCare login screen" width="390" height="844" loading="lazy"></div>
       </article>
-    </div>
-  </section>
-
-  <section class="section band" id="setup">
-    <div class="wrap">
-      <div class="section-intro">
-        <h2>Up and running in three steps</h2>
-        <p>DiaCare needs its server running somewhere your phone can reach. The quickest way to try it is on your own computer, on the same Wi-Fi as your phone.</p>
-      </div>
-      <ol class="steps">
-        <li>
-          <div>
-            <h3>Start the server</h3>
-            <p>You need Python 3.12. Set <code>SECRET_KEY</code> in <code>.env</code>, and add your computer's address to <code>ALLOWED_HOSTS</code>. Add a <code>GROQ_API_KEY</code> if you want the assistant.</p>
-<pre><code>git clone https://github.com/T-Man-05/diacare.git
-cd diacare/backend
-python -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python manage.py migrate
-python manage.py runserver 0.0.0.0:8000</code></pre>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Install the app</h3>
-            <p>Download the APK below on your phone and open it. Android will ask you to allow installs from your browser, because the app is not on the Play Store.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Point the app at your server</h3>
-            <p>On the login screen tap <strong>Server address</strong> and enter your computer's address, for example <code>http://192.168.1.20:8000</code>. Then create an account and start logging.</p>
-          </div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -185,7 +148,7 @@ python manage.py runserver 0.0.0.0:8000</code></pre>
           <div><dt>Signed with</dt><dd>Flutter debug key</dd></div>
         </dl>
       </div>
-      <p class="notice">This build is signed with a debug key, not a Play Store release key, so Android will show a warning when you install it. Check the SHA-256 above matches your download. All releases and the checksum file are on the <a href="https://github.com/T-Man-05/diacare/releases">releases page</a>.</p>
+      <p class="notice">This build is signed with a debug key, not a Play Store release key, so Android will show a warning when you install it. Check the SHA-256 above matches your download. All releases and the checksum file are on the <a href="https://github.com/T-Man-05/diacare/releases">releases page</a>. DiaCare stores your readings on a server, so it needs a little setup first: see the <a href="https://github.com/T-Man-05/diacare#getting-started">setup guide</a>.</p>
     </div>
   </section>
 
@@ -198,10 +161,6 @@ python manage.py runserver 0.0.0.0:8000</code></pre>
           <p>No. It is a tracking aid. It does not diagnose, treat or replace advice from your doctor or care team, and the assistant gives general information only.</p>
         </details>
         <details>
-          <summary>Why do I need to run my own server?</summary>
-          <p>DiaCare stores your readings on a server, and there is no hosted service yet. Running it yourself means your health data stays with you.</p>
-        </details>
-        <details>
           <summary>Why does Android warn me when I install?</summary>
           <p>The APK does not come from the Play Store and is signed with a debug key. Android warns about every app installed this way. Compare the SHA-256 on this page with your file before you install.</p>
         </details>
@@ -210,8 +169,8 @@ python manage.py runserver 0.0.0.0:8000</code></pre>
           <p>The app is written in Flutter, so it can be built for iOS, but no iOS build is published yet.</p>
         </details>
         <details>
-          <summary>Does the assistant need an account?</summary>
-          <p>The assistant uses the Groq API through your server. You add a <code>GROQ_API_KEY</code> to the server's <code>.env</code> file. Without one, the rest of the app works and the chat shows an error.</p>
+          <summary>How do I set it up?</summary>
+          <p>Install the app, then connect it to a DiaCare server. The step-by-step instructions are in the <a href="https://github.com/T-Man-05/diacare#getting-started">setup guide</a> on GitHub.</p>
         </details>
       </div>
     </div>
