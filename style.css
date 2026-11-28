@@ -187,23 +187,26 @@ p {
   color: var(--muted);
 }
 
-/* Phones: a real screenshot inside a simple frame */
+/* Phones: a real screenshot inside a frame. Every size derives from --w, and the
+   screen has the screenshot's own 390:844 shape, so nothing is cropped. */
 .phone {
+  --w: 250px;
   position: relative;
-  width: 250px;
-  aspect-ratio: 390 / 844;
-  border: 9px solid var(--ink);
-  border-radius: 40px;
-  background: var(--paper);
-  overflow: hidden;
+  flex: none;
+  width: var(--w);
+  padding: calc(var(--w) * 0.038);
+  border-radius: calc(var(--w) * 0.168);
+  background: var(--ink);
   box-shadow: var(--shadow);
 }
 
 .phone img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(var(--w) * 0.13);
+  background: var(--paper);
 }
 
 .hero-phones {
@@ -224,7 +227,6 @@ p {
 .hero-phones .phone:nth-child(2) {
   right: 0;
   top: 70px;
-  width: 232px;
 }
 
 /* Sections */
@@ -446,6 +448,7 @@ li code {
 }
 
 .facts dt {
+  white-space: nowrap;
   color: #a9d3cd;
 }
 
@@ -575,17 +578,25 @@ li code {
 
 @media (max-width: 480px) {
   .phone {
-    width: 220px;
+    --w: 210px;
   }
 
-  .hero-phones .phone:nth-child(2) {
-    width: 200px;
+  .hero-phones {
+    height: 500px;
+  }
+
+  .feature .pair {
+    gap: 14px;
+    width: 100%;
+    justify-content: center;
   }
 
   .feature .pair .phone {
-    width: 150px;
-    border-width: 6px;
-    border-radius: 28px;
+    --w: calc((100vw - 40px - 14px) / 2);
+  }
+
+  .feature .pair .phone:nth-child(2) {
+    margin-top: 28px;
   }
 }
 
